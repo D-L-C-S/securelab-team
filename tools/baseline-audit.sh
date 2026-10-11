@@ -7,6 +7,7 @@
 
 LABEL="${1:-baseline}"
 OUT="audit-${LABEL}-$(date +%Y%m%d-%H%M%S).txt"
+sudo -v || echo "(no sudo: some sections will be empty)"
 
 section() { printf '\n===== %s =====\n' "$1"; }
 run() { printf '$ %s\n' "$*"; bash -c "$*" 2>&1; }
