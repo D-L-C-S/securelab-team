@@ -1,0 +1,25 @@
+654aa6c56000-654aa6c57000 r--p 00000000 08:02 1727643                    /home/dlc/securelab/bin/address_space
+654aa6c57000-654aa6c58000 r-xp 00001000 08:02 1727643                    /home/dlc/securelab/bin/address_space
+654aa6c58000-654aa6c59000 r--p 00002000 08:02 1727643                    /home/dlc/securelab/bin/address_space
+654aa6c59000-654aa6c5a000 r--p 00002000 08:02 1727643                    /home/dlc/securelab/bin/address_space
+654aa6c5a000-654aa6c5b000 rw-p 00003000 08:02 1727643                    /home/dlc/securelab/bin/address_space
+654aa88b5000-654aa88d7000 rw-p 00000000 00:00 0                          [heap]
+7ca085200000-7ca085228000 r--p 00000000 08:02 1050110                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7ca085228000-7ca0853c0000 r-xp 00028000 08:02 1050110                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7ca0853c0000-7ca08540e000 r--p 001c0000 08:02 1050110                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7ca08540e000-7ca085412000 r--p 0020e000 08:02 1050110                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7ca085412000-7ca085414000 rw-p 00212000 08:02 1050110                    /usr/lib/x86_64-linux-gnu/libc.so.6
+7ca085414000-7ca085421000 rw-p 00000000 00:00 0 
+7ca0854e6000-7ca0854e9000 rw-p 00000000 00:00 0 
+7ca0854f9000-7ca0854fb000 rw-p 00000000 00:00 0 
+7ca0854fb000-7ca0854ff000 r--p 00000000 00:00 0                          [vvar]
+7ca0854ff000-7ca085501000 r--p 00000000 00:00 0                          [vvar_vclock]
+7ca085501000-7ca085503000 r-xp 00000000 00:00 0                          [vdso]
+7ca085503000-7ca085504000 r--p 00000000 08:02 1050107                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ca085504000-7ca085533000 r-xp 00001000 08:02 1050107                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ca085533000-7ca08553e000 r--p 00030000 08:02 1050107                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ca08553e000-7ca085540000 r--p 0003b000 08:02 1050107                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ca085540000-7ca085541000 rw-p 0003d000 08:02 1050107                    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ca085541000-7ca085542000 rw-p 00000000 00:00 0 
+7ffd025da000-7ffd025fb000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
