@@ -1,0 +1,19 @@
+PID: 5750
+Command: sleep 600 
+Status:
+Name:	sleep
+State:	S (sleeping)
+PPid:	4301
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+VmSize:	   17652 kB
+VmRSS:	    8268 kB
+Threads:	1
+Open file descriptors: 3
+Started: Sun Oct 11 15:19:04 2026
+Executable: /usr/lib/cargo/bin/coreutils/sleep
+File descriptors:
+total 0
+lrwx------ 1 dlc dlc 64 Oct 11 15:20 0 -> /dev/pts/1
+lrwx------ 1 dlc dlc 64 Oct 11 15:20 1 -> /dev/pts/1
+lrwx------ 1 dlc dlc 64 Oct 11 15:20 2 -> /dev/pts/1
