@@ -1,0 +1,27 @@
+# Compiled binaries and build output
+*.o
+*.out
+bin/
+**/bin/
+memory_overflow_demo
+memory_protected
+race_demo
+identity
+syscall_demo
+address_space
+pipe_ipc
+
+# Test artifacts that shouldn't be committed
+hello.txt
+core
+core.*
+
+# Never commit secrets or keys
+*.pem
+id_rsa*
+id_ed25519*
+
+# Editor/OS junk
+.DS_Store
+Thumbs.db
+*.swp
