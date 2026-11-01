@@ -1,16 +1,18 @@
 # Team & Work Distribution
 
-To be filled in once we decide how to split the work.
+Members: Siddharth, Ani, Anvesh, Rahul, Rithvik
+Final report owner / integrator: Siddharth
+Deadline: TBD (update when known)
 
-| Milestone | Missions | Owner(s) | Reviewer | Target date | Status |
-|---|---|---|---|---|---|
-| 1 Lab Ready | 1-2 | | | | |
-| 2 Process Security | 3-4 | | | | |
-| 3 Concurrency & IPC | 5-6 | | | | |
-| 4 Access Control | 7-9 | | | | |
-| 5 Memory Defense | 10-11 | | | | |
-| 6 Evidence & Containment | 12-18 | | | | |
-| 7 Harden | 19-21 | | | | |
-| 8 Independent Security Assessment | 22 | whole team | | | |
+Everyone runs every experiment in their own VM. The owner writes up the mission and opens the PR. The reviewer checks the PR against .github/pull_request_template.md.
 
-Final report owner / integrator: _TBD_
+| Missions | Owner | Reviewer | Milestones | Status |
+|---|---|---|---|---|
+| 1-4 | Siddharth | Rithvik | 1, 2 | Done, PRs open |
+| 5-8 | Ani | Siddharth | 3, 4 | Not started |
+| 9-13 | Anvesh | Ani | 4, 5, 6 | Not started |
+| 14-17 | Rahul | Anvesh | 6 | Not started |
+| 18-21 | Rithvik | Rahul | 6, 7 | Not started |
+| 22 | Everyone | Siddharth (integrator) | 8 | Not started |
+
+Review ring: Siddharth -> Ani -> Anvesh -> Rahul -> Rithvik -> Siddharth.
