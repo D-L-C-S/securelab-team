@@ -5,7 +5,7 @@ The handout warns that results differ between machines, so fill in your row once
 | Member | Host OS (Windows / macOS) | Host arch (x86-64 / Apple Silicon) | Hypervisor | Ubuntu version | Guest arch (`uname -m`) | gcc version | RAM / vCPU | SECURELAB-CLEAN snapshot taken? |
 |---|---|---|---|---|---|---|---|---|
 | Siddharth | Windows 11 | x86-64 (Intel i5-12500H) | VirtualBox (VMSVGA -> VBoxSVGA) | Ubuntu 26.04.1 LTS | x86_64 | gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1) | 4 GB / 4 vCPU | Yes (2026-10-11) |
-| Ani | | | | | | | | |
+| Ani | macOS | Apple Silicon | UTM | Ubuntu 26.04.1 LTS | aarch64 | gcc 15.2.0 (Ubuntu 15.2.0-16ubuntu1) | 4 GB / 2 vCPU | No (separate VM clone created) |
 | Anvesh | | | | | | | | |
 | Rahul | | | | | | | | |
 | Rithvik | | | | | | | | |
