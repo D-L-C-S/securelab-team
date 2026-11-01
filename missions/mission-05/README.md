@@ -46,6 +46,7 @@ Expected result: 2000000
 1226147
 1361713
 2000000
+
 1310195
 1381302
 ```
@@ -143,8 +144,7 @@ For example, in a file-permission check followed by a file operation, an attacke
 
 ## Evidence files
 
-The following evidence should be placed in the `evidence/` subfolder:
-
-- `race-unsafe.png` – Output showing inconsistent counter values across multiple executions.
-- `race-mutex.png` – Output showing the consistent counter value of 2,000,000 after mutex synchronization.
+- `race_unsafe.jpeg` – Shows the output of the unsynchronized counter, demonstrating lost updates.
+- `race_safe_mutex.jpeg` – Shows the mutex-protected counter consistently reaching 2,000,000.
+- `race_mutex_code_correct.jpeg` – Shows the C source code implementing mutex synchronization around the shared counter increment.
 

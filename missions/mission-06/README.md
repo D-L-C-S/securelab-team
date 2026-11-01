@@ -183,11 +183,8 @@ For example, pipe file descriptors should not be unnecessarily inherited or expo
 
 ## Evidence files
 
-The following evidence should be placed in the `evidence/` subfolder:
-
-- `pipe-output.png` – Successful message transfer from parent to child using a pipe.
-- `pipe-strace.png` – System-call trace showing pipe creation, process creation and message transfer.
-- `shared-memory-output.png` – Successful message transfer using POSIX shared memory.
-- `shared-memory-strace.png` – System-call trace showing shared-memory creation, mapping and cleanup.
+- `code_corrected.jpeg` – Shows the corrected IPC source code.
+- `pipe_ipc_strace.jpeg` – Shows successful pipe communication and the associated system-call trace.
+- `shared_memory_ipc_strace.jpeg` – Shows successful shared-memory communication and the associated system-call trace.
 
 

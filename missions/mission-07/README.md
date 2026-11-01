@@ -160,9 +160,7 @@ This demonstrates how restrictive permissions help protect sensitive information
 
 ## Evidence files
 
-The following evidence should be placed in the `evidence/` subfolder:
-
-- `dac-permissions-644.png` – File ownership and permissions showing `644`, with Bob successfully reading the file.
-- `dac-permissions-600.png` – Updated permissions showing `600`, with Bob receiving Permission denied.
+- `user_init.jpeg` – Shows the creation and initialization of Alice and Bob.
+- `before_after_permissions.jpeg` – Shows file access before and after changing permissions from 644 to 600.
 
 

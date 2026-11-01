@@ -190,10 +190,8 @@ Alice granted Bob read-only access rather than giving him write access or changi
 
 ## Evidence files
 
-The following evidence should be placed in the `evidence/` subfolder:
-
-- `acl-initial.png` – Initial ACL showing that Bob has no access.
-- `acl-bob-access.png` – Updated ACL showing Bob's read permission and successful file access.
-- `acl-mask-restricted.png` – ACL showing Bob's individual read entry but no effective permission due to the restricted mask.
-
+- `init_acl.jpeg` – Shows the initial ACL configuration.
+- `init_acl2.jpeg` – Shows the ACL after granting Bob read access.
+- `init_perms.jpeg` – Shows the initial file permissions.
+- `acl_restricted-bob.jpeg` – Shows Bob's restricted effective permissions after changing the ACL mask.
 
