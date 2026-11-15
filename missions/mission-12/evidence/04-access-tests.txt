@@ -1,0 +1,8 @@
+===== ALICE read secret (expect OK) =====
+CONFIDENTIAL: incident #2026-11 details
+===== BOB read secret (expect DENIED) =====
+cat: /opt/securelab/secrets/incident.txt: Permission denied
+===== ALICE list secrets dir (expect OK) =====
+incident.txt
+===== BOB list secrets dir (expect DENIED) =====
+ls: cannot open directory '/opt/securelab/secrets': Permission denied

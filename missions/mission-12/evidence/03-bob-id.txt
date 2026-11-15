@@ -1,0 +1,2 @@
+===== bob id =====
+uid=1002(bob) gid=1002(bob) groups=1002(bob)
