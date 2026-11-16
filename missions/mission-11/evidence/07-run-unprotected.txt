@@ -1,0 +1,4 @@
+Copying 34 bytes into a 16-byte buffer...
+Program reached the end of the copy.
+buffer now holds: THIS_INPUT_IS_LONGER_THAN_SIXTEEN
+exit: 0
