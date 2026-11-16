@@ -1,0 +1,6 @@
+===== permissions =====
+drwxr-xr-x 5 root securelab 4096 Nov 15 20:15 /opt/securelab
+drwxr-x--- 2 root securelab 4096 Nov 15 20:15 /opt/securelab/employees
+drwxr-xr-x 2 root securelab 4096 Nov 15 20:15 /opt/securelab/public
+drwxr-x--- 2 root securelab 4096 Nov 15 20:15 /opt/securelab/secrets
+-rw-r----- 1 root securelab 40 Nov 15 20:15 /opt/securelab/secrets/incident.txt
