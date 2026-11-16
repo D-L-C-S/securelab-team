@@ -1,0 +1,18 @@
+# 1. Create file and baseline hash
+7e8320091ff5b18af4c4b21db8c2bd0bbbadabe170236c86d98c433886d88dfc  config.txt
+
+# 2. Verify baseline (expect OK)
+config.txt: OK
+
+# 3. Tamper: append a line
+# file now contains:
+Approved configuration
+Unexpected change
+
+# 4. New hash (changed)
+bbd7b221e620b35e51bda162276e595fb24263fb3312b327cae37403ac840016  config.txt
+
+# 5. Verify against baseline (expect FAILED)
+config.txt: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+[verification failed as expected]
