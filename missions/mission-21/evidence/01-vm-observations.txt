@@ -1,0 +1,49 @@
+$ systemd-detect-virt
+oracle
+
+$ lscpu | grep -Ei "hypervisor|model name|virtualization"
+Model name:                              12th Gen Intel(R) Core(TM) i5-12500H
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs_enhanced fsgsbase bmi1 avx2 bmi2 invpcid rdseed adx clflushopt sha_ni arat md_clear flush_l1d arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+
+$ lspci | head -12
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: InnoTek Systemberatung GmbH VirtualBox Graphics Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+
+$ lsblk -d -o NAME,SIZE,MODEL
+NAME     SIZE MODEL
+loop0      4K 
+loop1   66.8M 
+loop2  260.3M 
+loop3   14.2M 
+loop4     20M 
+loop5   16.5M 
+loop6  614.5M 
+loop7   91.7M 
+loop8    1.5M 
+loop9    1.5M 
+loop10   402M 
+loop11  11.8M 
+loop12  18.8M 
+loop13  18.4M 
+loop14  50.1M 
+loop15   828K 
+sda       40G VBOX HARDDISK
+sr0     1024M VBOX CD-ROM
+
+$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 fd17:625c:f037:2:a00:27ff:fef6:c224/64 fe80::a00:27ff:fef6:c224/64 
+
+$ systemctl is-active virtualbox-guest-utils
+active
