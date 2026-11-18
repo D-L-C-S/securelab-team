@@ -1,0 +1,8 @@
+2026-11-18T21:51:26.691542+05:30 dlc-VirtualBox sshd-session[4251]: pam_unix(sshd:auth): check pass; user unknown
+2026-11-18T21:51:29.563656+05:30 dlc-VirtualBox sshd-session[4251]: Failed password for invalid user nosuchuser from 127.0.0.1 port 37330 ssh2
+2026-11-18T21:51:34.736486+05:30 dlc-VirtualBox sshd-session[4251]: pam_unix(sshd:auth): check pass; user unknown
+2026-11-18T21:51:38.030960+05:30 dlc-VirtualBox sshd-session[4251]: Failed password for invalid user nosuchuser from 127.0.0.1 port 37330 ssh2
+2026-11-18T21:51:41.188384+05:30 dlc-VirtualBox sshd-session[4251]: Connection closed by invalid user nosuchuser 127.0.0.1 port 37330 [preauth]
+2026-11-18T21:51:41.196576+05:30 dlc-VirtualBox sshd-session[4251]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1 
+2026-11-18T21:51:57.987535+05:30 dlc-VirtualBox sudo: dlc : TTY=/dev/pts/0 ; PWD=/home/dlc/securelab-team/missions/mission-20/evidence ; USER=root ; COMMAND=/usr/bin/grep sshd /var/log/auth.log
+2026-11-18T21:53:02.105491+05:30 dlc-VirtualBox sudo: dlc : TTY=/dev/pts/0 ; PWD=/home/dlc/securelab-team/missions/mission-20/evidence ; USER=root ; COMMAND=/usr/bin/grep -a sshd /var/log/auth.log

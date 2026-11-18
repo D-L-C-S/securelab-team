@@ -1,0 +1,1 @@
+last: not installed on Ubuntu 26.04 (wtmpdb replaces wtmp)

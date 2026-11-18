@@ -1,0 +1,25 @@
+Nov 18 21:48:02 dlc-VirtualBox sshd-session[3896]: Accepted password for dlc from 127.0.0.1 port 51064 ssh2
+Nov 18 21:48:02 dlc-VirtualBox sshd-session[3896]: pam_unix(sshd:session): session opened for user dlc(uid=1000) by dlc(uid=0)
+Nov 18 21:48:23 dlc-VirtualBox sshd-session[4037]: Invalid user nosuchuser from 127.0.0.1 port 45232
+Nov 18 21:49:02 dlc-VirtualBox sshd-session[4037]: pam_unix(sshd:auth): check pass; user unknown
+Nov 18 21:49:02 dlc-VirtualBox sshd-session[4037]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1
+Nov 18 21:49:04 dlc-VirtualBox sshd-session[4037]: Failed password for invalid user nosuchuser from 127.0.0.1 port 45232 ssh2
+Nov 18 21:49:07 dlc-VirtualBox sshd-session[4037]: pam_unix(sshd:auth): check pass; user unknown
+Nov 18 21:49:10 dlc-VirtualBox sshd-session[4037]: Failed password for invalid user nosuchuser from 127.0.0.1 port 45232 ssh2
+Nov 18 21:49:17 dlc-VirtualBox sshd-session[4037]: pam_unix(sshd:auth): check pass; user unknown
+Nov 18 21:49:20 dlc-VirtualBox sshd-session[4037]: Failed password for invalid user nosuchuser from 127.0.0.1 port 45232 ssh2
+Nov 18 21:49:20 dlc-VirtualBox sshd-session[4037]: Connection closed by invalid user nosuchuser 127.0.0.1 port 45232 [preauth]
+Nov 18 21:49:20 dlc-VirtualBox sshd-session[4037]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1
+Nov 18 21:51:02 dlc-VirtualBox sshd-session[4193]: Accepted password for dlc from 127.0.0.1 port 56336 ssh2
+Nov 18 21:51:02 dlc-VirtualBox sshd-session[4193]: pam_unix(sshd:session): session opened for user dlc(uid=1000) by dlc(uid=0)
+Nov 18 21:51:03 dlc-VirtualBox sshd-session[4193]: pam_unix(sshd:session): session closed for user dlc
+Nov 18 21:51:11 dlc-VirtualBox sshd-session[4251]: Invalid user nosuchuser from 127.0.0.1 port 37330
+Nov 18 21:51:19 dlc-VirtualBox sshd-session[4251]: pam_unix(sshd:auth): check pass; user unknown
+Nov 18 21:51:19 dlc-VirtualBox sshd-session[4251]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1
+Nov 18 21:51:22 dlc-VirtualBox sshd-session[4251]: Failed password for invalid user nosuchuser from 127.0.0.1 port 37330 ssh2
+Nov 18 21:51:26 dlc-VirtualBox sshd-session[4251]: pam_unix(sshd:auth): check pass; user unknown
+Nov 18 21:51:29 dlc-VirtualBox sshd-session[4251]: Failed password for invalid user nosuchuser from 127.0.0.1 port 37330 ssh2
+Nov 18 21:51:34 dlc-VirtualBox sshd-session[4251]: pam_unix(sshd:auth): check pass; user unknown
+Nov 18 21:51:38 dlc-VirtualBox sshd-session[4251]: Failed password for invalid user nosuchuser from 127.0.0.1 port 37330 ssh2
+Nov 18 21:51:41 dlc-VirtualBox sshd-session[4251]: Connection closed by invalid user nosuchuser 127.0.0.1 port 37330 [preauth]
+Nov 18 21:51:41 dlc-VirtualBox sshd-session[4251]: PAM 2 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=127.0.0.1

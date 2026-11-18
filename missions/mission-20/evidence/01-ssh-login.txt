@@ -1,0 +1,5 @@
+dlc
+uid=1000(dlc) gid=1000(dlc) groups=1000(dlc),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),111(lpadmin),114(lxd)
+127.0.0.1 56336 127.0.0.1 22
+cat: /etc/shadow: Permission denied
+drwx------ 5 root root 4096 Nov 18 21:44 /root
