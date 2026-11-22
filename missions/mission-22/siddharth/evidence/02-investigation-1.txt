@@ -1,0 +1,225 @@
+== umask sources ==
+/etc/profile.d/secureos-lab-umask.sh:2:umask 000
+/etc/login.defs:131:#	UMASK		Default "umask" value.
+/etc/login.defs:135:# UMASK is the default umask value for pam_umask and is used by
+/etc/login.defs:230:# Enable setting of the umask group bits to be the same as owner bits
+/etc/pam.d/common-session:22:# The pam_umask module will set the umask according to the system default in
+/etc/pam.d/common-session:24:# umask settings with different shells, display managers, remote sessions etc.
+/etc/pam.d/common-session:25:# See "man pam_umask".
+/etc/pam.d/common-session:26:session optional			pam_umask.so
+/home/vboxuser/.profile:7:# the default umask is set in /etc/profile; for setting the umask
+/home/vboxuser/.profile:8:# for ssh logins, install and configure the libpam-umask package.
+/home/vboxuser/.profile:9:#umask 022
+== ASLR sources ==
+== group-admin-daemon ==
+# /usr/lib/systemd/system/group-admin-daemon.service
+[Unit]
+Description=Group Service
+
+After=nss-user-lookup.target
+Wants=nss-user-lookup.target
+
+[Service]
+Type=dbus
+BusName=org.group.admin
+ExecStart=/usr/libexec/group-admin-daemon
+Environment=GVFS_DISABLE_FUSE=1
+Environment=GIO_USE_VFS=local
+Environment=GVFS_REMOTE_VOLUME_MONITOR_IGNORE=1
+
+[Install]
+WantedBy=graphical.target
+MainPID=834
+ExecStart={ path=/usr/libexec/group-admin-daemon ; argv[]=/usr/libexec/group-admin-daemon ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+User=
+FragmentPath=/usr/lib/systemd/system/group-admin-daemon.service
+root         834  0.0  0.1 313216  7924 ?        Ssl  07:54   0:00 /usr/libexec/group-admin-daemon
+== passwd ==
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+mail:x:8:8:mail:/var/mail:/usr/sbin/nologin
+news:x:9:9:news:/var/spool/news:/usr/sbin/nologin
+uucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin
+proxy:x:13:13:proxy:/bin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+backup:x:34:34:backup:/var/backups:/usr/sbin/nologin
+list:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin
+irc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin
+_apt:x:42:65534::/nonexistent:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+systemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin
+systemd-timesync:x:996:996:systemd Time Synchronization:/:/usr/sbin/nologin
+dhcpcd:x:100:65534:DHCP Client Daemon,,,:/usr/lib/dhcpcd:/bin/false
+messagebus:x:101:101::/nonexistent:/usr/sbin/nologin
+syslog:x:102:102::/nonexistent:/usr/sbin/nologin
+systemd-resolve:x:991:991:systemd Resolver:/:/usr/sbin/nologin
+uuidd:x:103:103::/run/uuidd:/usr/sbin/nologin
+usbmux:x:104:46:usbmux daemon,,,:/var/lib/usbmux:/usr/sbin/nologin
+tss:x:105:105:TPM software stack,,,:/var/lib/tpm:/bin/false
+avahi-autoipd:x:106:109:Avahi autoip daemon,,,:/var/lib/avahi-autoipd:/usr/sbin/nologin
+kernoops:x:107:65534:Kernel Oops Tracking Daemon,,,:/:/usr/sbin/nologin
+whoopsie:x:108:111::/nonexistent:/bin/false
+dnsmasq:x:999:65534:dnsmasq:/var/lib/misc:/usr/sbin/nologin
+avahi:x:109:112:Avahi mDNS daemon,,,:/run/avahi-daemon:/usr/sbin/nologin
+lightdm:x:110:113:Light Display Manager:/var/lib/lightdm:/bin/false
+tcpdump:x:111:115::/nonexistent:/usr/sbin/nologin
+sssd:x:112:116:SSSD system user,,,:/var/lib/sss:/usr/sbin/nologin
+speech-dispatcher:x:113:29:Speech Dispatcher,,,:/run/speech-dispatcher:/bin/false
+cups-pk-helper:x:114:117:user for cups-pk-helper service,,,:/nonexistent:/usr/sbin/nologin
+fwupd-refresh:x:990:990:Firmware update daemon:/var/lib/fwupd:/usr/sbin/nologin
+saned:x:115:119::/var/lib/saned:/usr/sbin/nologin
+cups-browsed:x:116:117::/nonexistent:/usr/sbin/nologin
+hplip:x:117:7:HPLIP system user,,,:/run/hplip:/bin/false
+polkitd:x:989:989:User for polkitd:/:/usr/sbin/nologin
+rtkit:x:118:121:RealtimeKit,,,:/proc:/usr/sbin/nologin
+colord:x:119:122:colord colour management daemon,,,:/var/lib/colord:/usr/sbin/nologin
+nm-openvpn:x:120:123:NetworkManager OpenVPN,,,:/var/lib/openvpn/chroot:/usr/sbin/nologin
+geoclue:x:121:125::/var/lib/geoclue:/usr/sbin/nologin
+vboxuser:x:1000:1000:vboxuser:/home/vboxuser:/bin/bash
+== groups ==
+sudo:x:27:vboxuser
+adm:x:4:syslog,vboxuser
+lpadmin:x:117:vboxuser
+root:x:0:
+== sudo ==
+Matching Defaults entries for vboxuser on VulnerableVM:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin,
+    use_pty
+
+User vboxuser may run the following commands on VulnerableVM:
+    (ALL : ALL) ALL
+#
+# The default /etc/sudoers file created on installation of the
+# sudo  package now includes the directive:
+# 
+# 	@includedir /etc/sudoers.d
+# 
+# This will cause sudo to read and parse any files in the /etc/sudoers.d 
+# directory that do not end in '~' or contain a '.' character, if it
+# exists. It is not an error if the directory does not exist.
+# 
+# Note also, that because sudoers contents can vary widely, no attempt is 
+# made to add this directive to existing sudoers files on upgrade.  Feel free
+# to add the above directive to the end of your /etc/sudoers file to enable 
+# this functionality for existing installations if you wish!
+# Sudo versions older than 1.9.1 will only support the old syntax
+# #includedir. That means that the sudo versions in Debian bullseye (11)
+# and later will happily accept both @includedir and #includedir.
+#
+# Finally, please note that using the visudo command is the recommended way
+# to update sudoers content, since it protects against many failure modes.
+# See the man page for visudo and sudoers for more information.
+#
+== apparmor ==
+apparmor module is loaded.
+157 profiles are loaded.
+60 profiles are in enforce mode.
+   /snap/snapd/27738/usr/lib/snapd/snap-confine
+7 profiles are in complain mode.
+   /usr/sbin/sssd
+   libreoffice-oosplash
+   libreoffice-soffice
+   transmission-cli
+   transmission-daemon
+   transmission-gtk
+   transmission-qt
+0 profiles are in prompt mode.
+0 profiles are in kill mode.
+90 profiles are in unconfined mode.
+   1password
+   Discord
+   MongoDB Compass
+   QtWebEngineProcess
+   balena-etcher
+   brave
+   buildah
+   cam
+   ch-checkns
+   ch-run
+   chrome
+   crun
+   devhelp
+   element-desktop
+   epiphany
+--
+0 processes are in complain mode.
+0 processes are in prompt mode.
+0 processes are in kill mode.
+== lightdm ==
+cat: /etc/lightdm/lightdm.conf: No such file or directory
+[Seat:*]
+greeter-session=arctica-greeter
+greeter-show-manual-login=true
+greeter-show-remote-login=true
+[LightDM]
+guest-account-script=arctica-greeter-guest-account-script
+[Seat:*]
+allow-guest=true
+greeter-allow-guest=true
+[SeatDefaults]
+greeter-show-manual-login=false
+== audit/logging ==
+inactive
+alternatives.log
+apport.log
+apt
+auth.log
+boot.log
+bootstrap.log
+btmp
+cloud-init.log
+cloud-init-output.log
+cups
+cups-browsed
+dist-upgrade
+dmesg
+dmesg.0
+dpkg.log
+faillog
+fontconfig.log
+gpu-manager.log
+gpu-manager-switch.log
+hp
+installer
+journal
+kern.log
+lastlog
+lightdm
+openvpn
+prime-offload.log
+prime-supported.log
+private
+README
+samba
+speech-dispatcher
+sssd
+syslog
+sysstat
+unattended-upgrades
+vboxpostinstall.log
+wtmp
+Xorg.0.log
+Xorg.0.log.old
+f2c5131ce86340ff9e443fdc3102dc4e
+== suid outside /usr ==
+== world-writable dirs without sticky ==
+/opt/secureos-lab
+== /etc changed since 07:00 today ==
+/etc/passwd
+/etc/cups/subscriptions.conf
+/etc/cups/subscriptions.conf.O
+/etc/gshadow-
+/etc/group
+/etc/shadow
+/etc/gshadow
+/etc/passwd-
+/etc/group-
+/etc/shadow-
+== END ==
