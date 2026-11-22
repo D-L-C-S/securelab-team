@@ -1097,30 +1097,18 @@ A compromised kernel would undermine the security guarantees provided by the ope
 
 ## 11. Evidence files
 
-All screenshots and supporting command outputs should be stored in the `evidence/` subfolder.
+A total of **8 screenshots** are attached in the `evidence/` subfolder.
 
-Suggested evidence organisation:
+- `e1-anirudh.jpeg`
+- `e2-anirudh.jpeg`
+- `e3-anirudh.jpeg`
+- `e4-anirudh.jpeg`
+- `e5-anirudh.jpeg`
+- `e6-anirudh.jpeg`
+- `e7-anirudh.jpeg`
+- `e8-anirudh.jpeg`
 
-| Evidence ID | Suggested filename | Description |
-|---|---|---|
-| E01 | `E01-system-baseline.png` | OS version, kernel, hostname, and user information |
-| E02 | `E02-network-baseline.png` | Network interfaces and listening ports |
-| E03 | `E03-aslr-before.png` | Initial ASLR value of 0 |
-| E04 | `E04-aslr-after.png` | ASLR enabled with value 2 |
-| E05 | `E05-updates-before.png` | Initial list of 46 available package updates |
-| E06 | `E06-updates-after.png` | No remaining package upgrades |
-| E07 | `E07-password-before.png` | Initial password-aging configuration |
-| E08 | `E08-password-after.png` | Password maximum age changed to 90 days |
-| E09 | `E09-firewall-before.png` | UFW initially inactive |
-| E10 | `E10-firewall-after.png` | UFW active with default incoming deny policy |
-| E11 | `E11-services-before.png` | Avahi and cups-browsed initially active |
-| E12 | `E12-services-after.png` | Both services inactive and disabled |
-| E13 | `E13-reboot-verification.png` | Persistent security settings verified after reboot |
-
-**Note:** The evidence IDs and filenames are suggested labels. Match them to the actual screenshots available in the `evidence/` folder. Do not claim evidence exists if the corresponding screenshot was not saved.
-
----
-
+**Total evidence files: 8 screenshots.**
 ## 12. Conclusion
 
 Mission 22 provided practical experience in identifying, classifying, and correcting operating-system security weaknesses.
