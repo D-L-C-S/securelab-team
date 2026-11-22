@@ -1,0 +1,14 @@
+Synchronizing state of cups.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install disable cups
+Removed '/etc/systemd/system/printer.target.wants/cups.service'.
+Removed '/etc/systemd/system/dbus-org.freedesktop.Avahi.service'.
+Removed '/etc/systemd/system/multi-user.target.wants/cups-browsed.service'.
+Removed '/etc/systemd/system/multi-user.target.wants/avahi-daemon.service'.
+Removed '/etc/systemd/system/multi-user.target.wants/cups.service'.
+Removed '/etc/systemd/system/multi-user.target.wants/cups.path'.
+Removed '/etc/systemd/system/sockets.target.wants/cups.socket'.
+Removed '/etc/systemd/system/sockets.target.wants/avahi-daemon.socket'.
+Disabling 'cups.service', but its triggering units are still active:
+cups.path, cups.socket
+Disabling 'avahi-daemon.service', but its triggering units are still active:
+avahi-daemon.socket

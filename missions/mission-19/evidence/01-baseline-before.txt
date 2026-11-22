@@ -1,0 +1,182 @@
+
+===== ENVIRONMENT =====
+$ date; hostname; whoami
+Sun Nov 22 11:05:18 AM IST 2026
+dlc-VirtualBox
+dlc
+$ lsb_release -ds; uname -r; uname -m
+Ubuntu 26.04.1 LTS
+7.0.0-38-generic
+x86_64
+
+===== ACCOUNTS (root + normal users, UID >= 1000) =====
+$ awk -F: '$3==0 || ($3>=1000 && $3<60000) {print $1, "uid="$3, "shell="$7}' /etc/passwd
+root uid=0 shell=/bin/bash
+dlc uid=1000 shell=/bin/bash
+$ getent group sudo
+sudo:x:27:dlc
+$ sudo -n awk -F: '($2=="" ){print $1" HAS EMPTY PASSWORD"}' /etc/shadow || echo "(needs sudo for shadow check)"
+
+===== SERVICES RUNNING =====
+$ systemctl list-units --type=service --state=running --no-pager --no-legend | awk "{print \$1}"
+accounts-daemon.service
+avahi-daemon.service
+chrony.service
+colord.service
+cron.service
+cups-browsed.service
+cups.service
+dbus.service
+gdm.service
+ModemManager.service
+networkd-dispatcher.service
+NetworkManager.service
+packagekit.service
+polkit.service
+power-profiles-daemon.service
+rsyslog.service
+rtkit-daemon.service
+snapd.service
+ssh.service
+switcheroo-control.service
+systemd-journald.service
+systemd-logind.service
+systemd-oomd.service
+systemd-resolved.service
+systemd-udevd.service
+udisks2.service
+unattended-upgrades.service
+upower.service
+user@1000.service
+virtualbox-guest-utils.service
+wpa_supplicant.service
+
+===== LISTENING PORTS =====
+$ sudo -n ss -lntup || ss -lntu
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                
+udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1130,fd=4))                     
+udp   UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*    users:(("avahi-daemon",pid=918,fd=12))                
+udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=18))             
+udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=16))             
+udp   UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=1130,fd=5))                     
+udp   UNCONN 0      0               [::]:5353         [::]:*    users:(("avahi-daemon",pid=918,fd=13))                
+tcp   LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=1299,fd=7))                       
+tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1327,fd=3),("systemd",pid=1,fd=96))
+tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=19))             
+tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=17))             
+tcp   LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=1299,fd=6))                       
+tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1327,fd=4),("systemd",pid=1,fd=97))
+
+===== FIREWALL =====
+$ sudo -n ufw status verbose || echo "(needs sudo)"
+Status: inactive
+
+===== SSH EFFECTIVE SETTINGS =====
+$ sudo -n sshd -T 2>/dev/null | grep -Ei "^(port|permitrootlogin|passwordauthentication|pubkeyauthentication|permitemptypasswords|x11forwarding|maxauthtries|allowusers|listenaddress) " || echo "(sshd not installed or needs sudo)"
+port 22
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+maxauthtries 6
+permitrootlogin prohibit-password
+pubkeyauthentication yes
+passwordauthentication yes
+x11forwarding yes
+permitemptypasswords no
+
+===== UPDATES =====
+$ apt list --upgradable 2>/dev/null | tail -n +2 | wc -l
+175
+$ apt list --upgradable 2>/dev/null | tail -n +2 | head -20
+apt/resolute-updates,resolute-security 3.2.1ubuntu0.1 amd64 [upgradable from: 3.2.0]
+base-files/resolute-updates 14ubuntu6.3 amd64 [upgradable from: 14ubuntu6.2]
+bind9-dnsutils/resolute-updates,resolute-security 1:9.20.24-1ubuntu0.5 amd64 [upgradable from: 1:9.20.24-1ubuntu0.3]
+bind9-host/resolute-updates,resolute-security 1:9.20.24-1ubuntu0.5 amd64 [upgradable from: 1:9.20.24-1ubuntu0.3]
+bind9-libs/resolute-updates,resolute-security 1:9.20.24-1ubuntu0.5 amd64 [upgradable from: 1:9.20.24-1ubuntu0.3]
+bluez-cups/resolute-updates,resolute-security 5.85-4ubuntu0.4 amd64 [upgradable from: 5.85-4ubuntu0.3]
+bluez-obexd/resolute-updates,resolute-security 5.85-4ubuntu0.4 amd64 [upgradable from: 5.85-4ubuntu0.3]
+bluez/resolute-updates,resolute-security 5.85-4ubuntu0.4 amd64 [upgradable from: 5.85-4ubuntu0.3]
+bpftool/resolute-updates 7.7.0+7.0.0-44.44 amd64 [upgradable from: 7.7.0+7.0.0-38.38]
+ca-certificates/resolute-updates,resolute-security 20260816ubuntu0.26.04.2 all [upgradable from: 20260601~26.04.1]
+cloud-init-base/resolute-updates,resolute-security 26.2-0ubuntu1~26.04.2 all [upgradable from: 26.1-0ubuntu3~26.04.1]
+cloud-init/resolute-updates,resolute-security 26.2-0ubuntu1~26.04.2 all [upgradable from: 26.1-0ubuntu3~26.04.1]
+distro-info-data/resolute-updates,resolute-security 2026.10.12-0ubuntu0.26.04.1 all [upgradable from: 0.72-0ubuntu0.26.04.1]
+distro-info/resolute-updates 1.15ubuntu0.1 amd64 [upgradable from: 1.15]
+fwupd/resolute-updates 2.1.6-3ubuntu4~26.04.1 amd64 [upgradable from: 2.1.1-1ubuntu3.1]
+ghostscript/resolute-updates,resolute-security 10.06.0~dfsg-3ubuntu1.2 amd64 [upgradable from: 10.06.0~dfsg-3ubuntu1.1]
+gir1.2-adw-1/resolute-updates 1.9.1-0ubuntu0.2 amd64 [upgradable from: 1.9.1-0ubuntu0.1]
+gir1.2-gstreamer-1.0/resolute-updates,resolute-security 1.28.2-1ubuntu0.1 amd64 [upgradable from: 1.28.2-1]
+gir1.2-gtk-4.0/resolute-updates 4.22.4+ds-0ubuntu0.2 amd64 [upgradable from: 4.22.4+ds-0ubuntu0.1]
+gir1.2-javascriptcoregtk-4.1/resolute-updates 2.52.6-0ubuntu0.26.04.2 amd64 [upgradable from: 2.52.6-0ubuntu0.26.04.1]
+
+===== KERNEL PROTECTIONS =====
+$ cat /proc/sys/kernel/randomize_va_space
+2
+$ sysctl kernel.kptr_restrict kernel.dmesg_restrict net.ipv4.ip_forward net.ipv4.conf.all.accept_redirects 2>/dev/null
+kernel.kptr_restrict = 1
+kernel.dmesg_restrict = 1
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.accept_redirects = 1
+
+===== MANDATORY ACCESS CONTROL =====
+$ sudo -n aa-status 2>/dev/null | head -8 || echo "(AppArmor status needs sudo)"
+apparmor module is loaded.
+239 profiles are loaded.
+161 profiles are in enforce mode.
+   /snap/snapd/27710/usr/lib/snapd/snap-confine
+   /usr/bin/man
+   /usr/bin/papers
+   /usr/bin/papers-previewer
+   /usr/bin/papers-previewer//sanitized_helper
+
+===== SENSITIVE FILE PERMISSIONS =====
+$ ls -l /etc/passwd /etc/shadow /etc/sudoers /etc/ssh/sshd_config
+-rw-r--r-- 1 root root   2818 Nov  1 16:36 /etc/passwd
+-rw-r----- 1 root shadow 1296 Nov 18 21:43 /etc/shadow
+-rw-r--r-- 1 root root   4307 Sep  7 13:30 /etc/ssh/sshd_config
+-r--r----- 1 root root   1800 Jan 21  2026 /etc/sudoers
+$ ls -ld /home/* 2>/dev/null
+drwxr-x--- 17 dlc dlc 4096 Oct 11 14:59 /home/dlc
+
+===== SETUID BINARIES (/usr) =====
+$ find /usr -xdev -perm -4000 -type f 2>/dev/null | sort
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/fusermount3
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/ntfs-3g
+/usr/bin/passwd
+/usr/bin/pkexec
+/usr/bin/su
+/usr/bin/sudo.ws
+/usr/bin/umount
+/usr/lib/cargo/bin/su
+/usr/lib/cargo/bin/sudo
+/usr/lib/dbus-1.0/dbus-daemon-launch-helper
+/usr/lib/openssh/ssh-keysign
+/usr/sbin/pppd
+
+===== FILE CAPABILITIES (/usr/bin /usr/sbin) =====
+$ getcap -r /usr/bin /usr/sbin 2>/dev/null || echo "(getcap missing: sudo apt install libcap2-bin)"
+/usr/bin/mtr-packet cap_net_raw=ep
+/usr/bin/ping cap_net_raw=ep
+
+===== WORLD-WRITABLE FILES (/etc and /home) =====
+$ find /etc /home -xdev -type f -perm -0002 2>/dev/null | head -20
+
+===== SCHEDULED JOBS =====
+$ ls /etc/cron.d /etc/cron.daily 2>/dev/null; crontab -l 2>/dev/null || echo "(no user crontab)"
+/etc/cron.d:
+anacron
+e2scrub_all
+
+/etc/cron.daily:
+0anacron
+apport
+apt-compat
+dpkg
+logrotate
+man-db
+(no user crontab)
+
+===== END =====

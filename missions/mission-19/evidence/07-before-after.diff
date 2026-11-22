@@ -1,0 +1,95 @@
+4c4
+< Sun Nov 22 11:05:18 AM IST 2026
+---
+> Sun Nov 22 11:35:33 AM IST 2026
+9c9
+< 7.0.0-38-generic
+---
+> 7.0.0-44-generic
+23c23
+< avahi-daemon.service
+---
+> anacron.service
+27,28d26
+< cups-browsed.service
+< cups.service
+29a28
+> fprintd.service
+30a30
+> geoclue.service
+34d33
+< packagekit.service
+41a41
+> systemd-hostnamed.service
+42a43
+> systemd-localed.service
+45a47
+> systemd-timedated.service
+50a53
+> user@60578.service
+56,68c59,67
+< Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                
+< udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1130,fd=4))                     
+< udp   UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*    users:(("avahi-daemon",pid=918,fd=12))                
+< udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=18))             
+< udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=16))             
+< udp   UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=1130,fd=5))                     
+< udp   UNCONN 0      0               [::]:5353         [::]:*    users:(("avahi-daemon",pid=918,fd=13))                
+< tcp   LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=1299,fd=7))                       
+< tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1327,fd=3),("systemd",pid=1,fd=96))
+< tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=19))             
+< tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=431,fd=17))             
+< tcp   LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=1299,fd=6))                       
+< tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1327,fd=4),("systemd",pid=1,fd=97))
+---
+> Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                 
+> udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=18))              
+> udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=16))              
+> udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1214,fd=4))                      
+> udp   UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=1214,fd=5))                      
+> tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1343,fd=3),("systemd",pid=1,fd=99)) 
+> tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=17))              
+> tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=19))              
+> tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1343,fd=4),("systemd",pid=1,fd=100))
+72c71,80
+< Status: inactive
+---
+> Status: active
+> Logging: on (low)
+> Default: deny (incoming), allow (outgoing), disabled (routed)
+> New profiles: skip
+> 
+> To                         Action      From
+> --                         ------      ----
+> 22/tcp                     ALLOW IN    Anywhere                  
+> 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+> 
+88c96
+< 175
+---
+> 0
+90,109d97
+< apt/resolute-updates,resolute-security 3.2.1ubuntu0.1 amd64 [upgradable from: 3.2.0]
+< base-files/resolute-updates 14ubuntu6.3 amd64 [upgradable from: 14ubuntu6.2]
+< bind9-dnsutils/resolute-updates,resolute-security 1:9.20.24-1ubuntu0.5 amd64 [upgradable from: 1:9.20.24-1ubuntu0.3]
+< bind9-host/resolute-updates,resolute-security 1:9.20.24-1ubuntu0.5 amd64 [upgradable from: 1:9.20.24-1ubuntu0.3]
+< bind9-libs/resolute-updates,resolute-security 1:9.20.24-1ubuntu0.5 amd64 [upgradable from: 1:9.20.24-1ubuntu0.3]
+< bluez-cups/resolute-updates,resolute-security 5.85-4ubuntu0.4 amd64 [upgradable from: 5.85-4ubuntu0.3]
+< bluez-obexd/resolute-updates,resolute-security 5.85-4ubuntu0.4 amd64 [upgradable from: 5.85-4ubuntu0.3]
+< bluez/resolute-updates,resolute-security 5.85-4ubuntu0.4 amd64 [upgradable from: 5.85-4ubuntu0.3]
+< bpftool/resolute-updates 7.7.0+7.0.0-44.44 amd64 [upgradable from: 7.7.0+7.0.0-38.38]
+< ca-certificates/resolute-updates,resolute-security 20260816ubuntu0.26.04.2 all [upgradable from: 20260601~26.04.1]
+< cloud-init-base/resolute-updates,resolute-security 26.2-0ubuntu1~26.04.2 all [upgradable from: 26.1-0ubuntu3~26.04.1]
+< cloud-init/resolute-updates,resolute-security 26.2-0ubuntu1~26.04.2 all [upgradable from: 26.1-0ubuntu3~26.04.1]
+< distro-info-data/resolute-updates,resolute-security 2026.10.12-0ubuntu0.26.04.1 all [upgradable from: 0.72-0ubuntu0.26.04.1]
+< distro-info/resolute-updates 1.15ubuntu0.1 amd64 [upgradable from: 1.15]
+< fwupd/resolute-updates 2.1.6-3ubuntu4~26.04.1 amd64 [upgradable from: 2.1.1-1ubuntu3.1]
+< ghostscript/resolute-updates,resolute-security 10.06.0~dfsg-3ubuntu1.2 amd64 [upgradable from: 10.06.0~dfsg-3ubuntu1.1]
+< gir1.2-adw-1/resolute-updates 1.9.1-0ubuntu0.2 amd64 [upgradable from: 1.9.1-0ubuntu0.1]
+< gir1.2-gstreamer-1.0/resolute-updates,resolute-security 1.28.2-1ubuntu0.1 amd64 [upgradable from: 1.28.2-1]
+< gir1.2-gtk-4.0/resolute-updates 4.22.4+ds-0ubuntu0.2 amd64 [upgradable from: 4.22.4+ds-0ubuntu0.1]
+< gir1.2-javascriptcoregtk-4.1/resolute-updates 2.52.6-0ubuntu0.26.04.2 amd64 [upgradable from: 2.52.6-0ubuntu0.26.04.1]
+118c106
+< net.ipv4.conf.all.accept_redirects = 1
+---
+> net.ipv4.conf.all.accept_redirects = 0
