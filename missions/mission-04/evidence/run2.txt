@@ -1,0 +1,4 @@
+PID = 5996
+&secret = 0x7ffd025f9a14
+secret = 12345
+Inspect /proc/5996/maps for 30 seconds.
