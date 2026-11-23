@@ -1,0 +1,170 @@
+
+===== ENVIRONMENT =====
+$ date; hostname; whoami
+Sun Nov 22 11:35:33 AM IST 2026
+dlc-VirtualBox
+dlc
+$ lsb_release -ds; uname -r; uname -m
+Ubuntu 26.04.1 LTS
+7.0.0-44-generic
+x86_64
+
+===== ACCOUNTS (root + normal users, UID >= 1000) =====
+$ awk -F: '$3==0 || ($3>=1000 && $3<60000) {print $1, "uid="$3, "shell="$7}' /etc/passwd
+root uid=0 shell=/bin/bash
+dlc uid=1000 shell=/bin/bash
+$ getent group sudo
+sudo:x:27:dlc
+$ sudo -n awk -F: '($2=="" ){print $1" HAS EMPTY PASSWORD"}' /etc/shadow || echo "(needs sudo for shadow check)"
+
+===== SERVICES RUNNING =====
+$ systemctl list-units --type=service --state=running --no-pager --no-legend | awk "{print \$1}"
+accounts-daemon.service
+anacron.service
+chrony.service
+colord.service
+cron.service
+dbus.service
+fprintd.service
+gdm.service
+geoclue.service
+ModemManager.service
+networkd-dispatcher.service
+NetworkManager.service
+polkit.service
+power-profiles-daemon.service
+rsyslog.service
+rtkit-daemon.service
+snapd.service
+ssh.service
+switcheroo-control.service
+systemd-hostnamed.service
+systemd-journald.service
+systemd-localed.service
+systemd-logind.service
+systemd-oomd.service
+systemd-resolved.service
+systemd-timedated.service
+systemd-udevd.service
+udisks2.service
+unattended-upgrades.service
+upower.service
+user@1000.service
+user@60578.service
+virtualbox-guest-utils.service
+wpa_supplicant.service
+
+===== LISTENING PORTS =====
+$ sudo -n ss -lntup || ss -lntu
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                                                 
+udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=18))              
+udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=16))              
+udp   UNCONN 0      0          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1214,fd=4))                      
+udp   UNCONN 0      0              [::1]:323          [::]:*    users:(("chronyd",pid=1214,fd=5))                      
+tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1343,fd=3),("systemd",pid=1,fd=99)) 
+tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=17))              
+tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=434,fd=19))              
+tcp   LISTEN 0      4096            [::]:22           [::]:*    users:(("sshd",pid=1343,fd=4),("systemd",pid=1,fd=100))
+
+===== FIREWALL =====
+$ sudo -n ufw status verbose || echo "(needs sudo)"
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+
+===== SSH EFFECTIVE SETTINGS =====
+$ sudo -n sshd -T 2>/dev/null | grep -Ei "^(port|permitrootlogin|passwordauthentication|pubkeyauthentication|permitemptypasswords|x11forwarding|maxauthtries|allowusers|listenaddress) " || echo "(sshd not installed or needs sudo)"
+port 22
+listenaddress [::]:22
+listenaddress 0.0.0.0:22
+maxauthtries 6
+permitrootlogin prohibit-password
+pubkeyauthentication yes
+passwordauthentication yes
+x11forwarding yes
+permitemptypasswords no
+
+===== UPDATES =====
+$ apt list --upgradable 2>/dev/null | tail -n +2 | wc -l
+0
+$ apt list --upgradable 2>/dev/null | tail -n +2 | head -20
+
+===== KERNEL PROTECTIONS =====
+$ cat /proc/sys/kernel/randomize_va_space
+2
+$ sysctl kernel.kptr_restrict kernel.dmesg_restrict net.ipv4.ip_forward net.ipv4.conf.all.accept_redirects 2>/dev/null
+kernel.kptr_restrict = 1
+kernel.dmesg_restrict = 1
+net.ipv4.ip_forward = 0
+net.ipv4.conf.all.accept_redirects = 0
+
+===== MANDATORY ACCESS CONTROL =====
+$ sudo -n aa-status 2>/dev/null | head -8 || echo "(AppArmor status needs sudo)"
+apparmor module is loaded.
+239 profiles are loaded.
+161 profiles are in enforce mode.
+   /snap/snapd/27710/usr/lib/snapd/snap-confine
+   /usr/bin/man
+   /usr/bin/papers
+   /usr/bin/papers-previewer
+   /usr/bin/papers-previewer//sanitized_helper
+
+===== SENSITIVE FILE PERMISSIONS =====
+$ ls -l /etc/passwd /etc/shadow /etc/sudoers /etc/ssh/sshd_config
+-rw-r--r-- 1 root root   2818 Nov  1 16:36 /etc/passwd
+-rw-r----- 1 root shadow 1296 Nov 18 21:43 /etc/shadow
+-rw-r--r-- 1 root root   4307 Sep  7 13:30 /etc/ssh/sshd_config
+-r--r----- 1 root root   1800 Jan 21  2026 /etc/sudoers
+$ ls -ld /home/* 2>/dev/null
+drwxr-x--- 17 dlc dlc 4096 Oct 11 14:59 /home/dlc
+
+===== SETUID BINARIES (/usr) =====
+$ find /usr -xdev -perm -4000 -type f 2>/dev/null | sort
+/usr/bin/chfn
+/usr/bin/chsh
+/usr/bin/fusermount3
+/usr/bin/gpasswd
+/usr/bin/mount
+/usr/bin/ntfs-3g
+/usr/bin/passwd
+/usr/bin/pkexec
+/usr/bin/su
+/usr/bin/sudo.ws
+/usr/bin/umount
+/usr/lib/cargo/bin/su
+/usr/lib/cargo/bin/sudo
+/usr/lib/dbus-1.0/dbus-daemon-launch-helper
+/usr/lib/openssh/ssh-keysign
+/usr/sbin/pppd
+
+===== FILE CAPABILITIES (/usr/bin /usr/sbin) =====
+$ getcap -r /usr/bin /usr/sbin 2>/dev/null || echo "(getcap missing: sudo apt install libcap2-bin)"
+/usr/bin/mtr-packet cap_net_raw=ep
+/usr/bin/ping cap_net_raw=ep
+
+===== WORLD-WRITABLE FILES (/etc and /home) =====
+$ find /etc /home -xdev -type f -perm -0002 2>/dev/null | head -20
+
+===== SCHEDULED JOBS =====
+$ ls /etc/cron.d /etc/cron.daily 2>/dev/null; crontab -l 2>/dev/null || echo "(no user crontab)"
+/etc/cron.d:
+anacron
+e2scrub_all
+
+/etc/cron.daily:
+0anacron
+apport
+apt-compat
+dpkg
+logrotate
+man-db
+(no user crontab)
+
+===== END =====
