@@ -1,0 +1,72 @@
+=== FIX 1: ASLR (kernel.randomize_va_space) ===
+BEFORE value: 0
+BEFORE stack addresses (3 runs; identical = ASLR off):
+7ffffffde000-7ffffffff000 rw-p 00000000 00:00 0                          [stack]
+7ffffffde000-7ffffffff000 rw-p 00000000 00:00 0                          [stack]
+7ffffffde000-7ffffffff000 rw-p 00000000 00:00 0                          [stack]
+AFTER value: 2
+AFTER stack addresses (should differ):
+7fff35d0d000-7fff35d2e000 rw-p 00000000 00:00 0                          [stack]
+7ffc305b6000-7ffc305d7000 rw-p 00000000 00:00 0                          [stack]
+7ffe3ee37000-7ffe3ee58000 rw-p 00000000 00:00 0                          [stack]
+file now:
+cat: /etc/sysctl.d/99-secureos-lab.conf: Permission denied
+
+=== FIX 2: umask ===
+BEFORE umask in a login shell: 0000
+BEFORE world-writable files in /home:
+/home/vboxuser/fix1.sh
+/home/vboxuser/audit-testbed-before-20261122-082309.txt
+/home/vboxuser/.config/caja/desktop-metadata
+/home/vboxuser/.config/gtk-3.0/bookmarks
+/home/vboxuser/probe2-out.txt
+/home/vboxuser/probe.sh
+/home/vboxuser/fix1-out.txt
+/home/vboxuser/probe2.sh
+/home/vboxuser/probe-out.txt
+/home/vboxuser/baseline-audit.sh
+AFTER umask in a login shell: 0027
+AFTER world-writable files in /home (should be none):
+
+=== FIX 3: /opt/secureos-lab permissions ===
+drwxrwxrwx 2 root root 4096 Nov 10 13:05 /opt/secureos-lab
+total 8
+-rw-r--r-- 1 root root  96 Nov 10 13:05 mock-credentials.txt
+-rw-r--r-- 1 root root 109 Nov 10 13:05 unsafe-sudoers-example.txt
+BEFORE: normal user could CREATE a file here
+BEFORE: normal user could READ mock-credentials.txt
+AFTER: create denied (good)
+AFTER: read denied (good)
+drwxr-xr-x 2 root root 4096 Nov 22 08:38 /opt/secureos-lab
+total 8
+-rw------- 1 root root  96 Nov 10 13:05 mock-credentials.txt
+-rw-r--r-- 1 root root 109 Nov 10 13:05 unsafe-sudoers-example.txt
+
+=== FIX 4: unneeded network services (avahi, cups) ===
+BEFORE listeners:
+udp   UNCONN 0      0            0.0.0.0:41139      0.0.0.0:*    users:(("avahi-daemon",pid=754,fd=14))   
+udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=754,fd=12))   
+udp   UNCONN 0      0               [::]:5353          [::]:*    users:(("avahi-daemon",pid=754,fd=13))   
+udp   UNCONN 0      0               [::]:40883         [::]:*    users:(("avahi-daemon",pid=754,fd=15))   
+tcp   LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*    users:(("cupsd",pid=1227,fd=7))          
+tcp   LISTEN 0      4096           [::1]:631           [::]:*    users:(("cupsd",pid=1227,fd=6))          
+Synchronizing state of cups.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install disable cups
+Removed "/etc/systemd/system/multi-user.target.wants/cups.service".
+Removed "/etc/systemd/system/multi-user.target.wants/cups-browsed.service".
+Removed "/etc/systemd/system/multi-user.target.wants/avahi-daemon.service".
+Removed "/etc/systemd/system/multi-user.target.wants/cups.path".
+Removed "/etc/systemd/system/sockets.target.wants/cups.socket".
+Removed "/etc/systemd/system/sockets.target.wants/avahi-daemon.socket".
+Removed "/etc/systemd/system/printer.target.wants/cups.service".
+Removed "/etc/systemd/system/dbus-org.freedesktop.Avahi.service".
+Disabling 'cups.service', but its triggering units are still active:
+cups.path, cups.socket
+Disabling 'avahi-daemon.service', but its triggering units are still active:
+avahi-daemon.socket
+AFTER listeners (should be none):
+none
+inactive
+inactive
+inactive
+=== END ===

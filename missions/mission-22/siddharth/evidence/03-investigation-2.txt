@@ -1,0 +1,30 @@
+== cmdline ==
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-42-generic root=UUID=15ffe83e-9a05-4b7a-aafa-1d3bb134b58c ro quiet splash
+== /opt/secureos-lab ==
+/opt/secureos-lab:
+total 16
+drwxrwxrwx 2 root root 4096 Nov 10 13:05 .
+drwxr-xr-x 3 root root 4096 Nov 10 13:05 ..
+-rw-r--r-- 1 root root   96 Nov 10 13:05 mock-credentials.txt
+-rw-r--r-- 1 root root  109 Nov 10 13:05 unsafe-sudoers-example.txt
+== text files there ==
+--- /opt/secureos-lab/mock-credentials.txt
+TRAINING ONLY - fake credentials, not real secrets
+student:training-password-not-valid-anywhere
+--- /opt/secureos-lab/unsafe-sudoers-example.txt
+# TRAINING EXAMPLE ONLY. NOT ACTIVE SUDO CONFIGURATION.
+# Dangerous example: student ALL=(ALL) NOPASSWD: ALL
+== who sets ASLR ==
+/etc/sysctl.d/99-secureos-lab.conf
+== group-admin-daemon ==
+-rwxr-xr-x 1 root root 71912 Mar 31  2024 /usr/libexec/group-admin-daemon
+group-service: /usr/libexec/group-admin-daemon
+== lightdm guest ==
+/etc/lightdm/lightdm.conf.d/90-arctica-greeter.conf:17:#allow-guest=true
+/etc/lightdm/lightdm.conf.d/91-arctica-greeter-guest-session.conf:11:allow-guest=true
+/etc/lightdm/lightdm.conf.d/91-arctica-greeter-guest-session.conf:12:greeter-allow-guest=true
+== umask file ==
+-rw-r--r-- 1 root root 66 Nov 10 13:05 /etc/profile.d/secureos-lab-umask.sh
+# Deliberately weak setting for this guest VM lab only.
+umask 000
+== END ==
